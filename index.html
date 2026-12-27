@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MindLaw: اختبار أنظمة الملكية الفكرية</title>
-<meta name="claude:search" content="MindLaw, an Arabic quiz game on Saudi intellectual property laws. A coloured map of 22 levels with points, stars, combos and a highlighter-pen character, a 90-second race and a matching game. Wrong answers show the article and highlighted page, then a retest on mistakes. Progress is saved in the browser.">
+<title>أنظمة الملكية الفكرية</title>
+<meta name="claude:search" content="An Arabic quiz game on Saudi intellectual property laws. A coloured map of 22 levels with points, stars, combos and a highlighter-pen character, a 90-second race and a matching game. Wrong answers show the article and highlighted page, then a retest on mistakes. Progress is saved in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
@@ -42,13 +42,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .hud .snd{margin-inline-start:auto}
 .stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 26px;align-items:end;margin-top:22px}
 .stage .pen{width:clamp(104px,26vw,190px)}
-.hero h1{font-size:clamp(50px,13vw,92px);line-height:1;letter-spacing:-.02em}.hero h1+p{font-weight:500;margin:4px 0 16px}
+.hero h1{font-size:clamp(34px,8.5vw,64px);line-height:1.15}.hero h1+p{font-weight:500;margin:4px 0 16px}
 .lvl{height:16px;border:2.5px solid var(--line);border-radius:99px;background:var(--card);overflow:hidden;margin-top:8px}.lvl i{display:block;height:100%;background:light-dark(#ff6fae,#ff8fc2);transition:width .6s}
 .cta{width:100%;margin-top:22px;text-align:start}.cta small{display:block;font:400 15px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif}
 .games{padding-block:34px}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 12px;margin-top:14px}
 .tile{grid-column:span 2;padding:14px 16px 16px;background:var(--c);display:flex;flex-direction:column;gap:2px}.tile:nth-child(-n+2){grid-column:span 3}
 .tile .ic{width:34px;height:34px}.tile b{font:800 21px/1.3 "Baloo Bhaijaan 2",Tahoma,sans-serif;margin-top:6px}.tile small{font-size:14.5px;line-height:1.5}
-@media(max-width:480px){.hud{gap:6px;font-size:15px}.hud .pill{padding:6px 9px}.stage{column-gap:20px}.stage .pen{width:23vw}.hero h1{font-size:min(50px,12.5vw)}}
+@media(max-width:480px){.hud{gap:6px;font-size:15px}.hud .pill{padding:6px 9px}.stage{column-gap:20px}.stage .pen{width:23vw}.hero h1{font-size:min(36px,9vw)}}
 @media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile:nth-child(-n+2){grid-column:auto}.tile:last-child{grid-column:1/-1}}
 .zone{background:var(--c);border-top:2.5px solid var(--line);padding:30px 0 34px}
 .zone h2{font-size:clamp(24px,6vw,32px)}.zbar{display:flex;gap:12px;align-items:center;margin-top:10px;font-weight:500}.zbar .lvl{flex:1;margin:0}.zbar .lvl i{background:var(--ink)}
@@ -98,7 +98,7 @@ dialog{border:2.5px solid var(--line);border-radius:24px;background:var(--bg);co
 </style>
 </head>
 <body>
-<main id="app"><div class="hero"><div class="in"><h1>MindLaw</h1></div></div></main>
+<main id="app"><div class="hero"><div class="in"><h1>أنظمة الملكية الفكرية</h1></div></div></main>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <dialog id="hi"><div class="card"><div id="hipen"></div>
@@ -725,7 +725,7 @@ function drawHome(){
   else if(nx)cta=`<button class="btn main cta" data-new="${nx.id}">${doneSec()?'المرحلة التالية':'ابدئي أول مرحلة'}<small>${nx.t}، ${qs(nx.q.length)}</small></button>`;
   let no=0;
   app.innerHTML=`<header class="hero"><div class="in"><div class="hud"><span class="pill">${ic('crown')}${k.t}</span><span class="pill">${ic('star')}${pts(S.xp)}</span>${d?`<span class="pill">${ic('fire')}${count(d,'أول يوم','يومين','أيام','يوم')}</span>`:''}${top_()}</div>
-  <div class="stage">${pen('ok')}<div><h1>MindLaw</h1><p>اختبار أنظمة الملكية الفكرية</p><div class="say">${say}</div></div></div>
+  <div class="stage">${pen('ok')}<div><h1>أنظمة الملكية الفكرية</h1><p>${ALL.length} سؤال على كل مواد الملف</p><div class="say">${say}</div></div></div>
   <div class="lvl" style="margin-top:20px"><i style="width:${k.p}%"></i></div><p style="margin-top:4px;font-size:15px">${k.next?`باقي ${pts(k.next[0]-S.xp)} وتصيرين «${k.next[1]}»`:'وصلتي أعلى رتبة'}</p>
   ${saved?'':'<p style="margin-top:10px;color:var(--no);font-weight:700">متصفحك مانع الحفظ. افتحي الموقع من نافذة عادية (مو تصفح خاص) عشان ينحفظ تقدمك.</p>'}${cta}</div></header>
   <section class="games"><div class="in"><h2>العبي وراجعي</h2><div class="grid">
